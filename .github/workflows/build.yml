@@ -19,7 +19,7 @@ jobs:
         run: |
           # get the latest stable version of Fedora
           IMAGE=$($SKOPEO inspect docker://ghcr.io/codabool/fedora-bootc:latest)
-          REMOTE_IMAGE=$($SKOPEO inspect docker://quay.io/fedora/fedora-bootc:44)
+          REMOTE_IMAGE=$($SKOPEO inspect docker://quay.io/fedora/fedora-bootc:45)
           LATEST_STABLE=$(echo "$REMOTE_IMAGE" | jq -r '.Labels["org.opencontainers.image.version"]')
 
           CURRENT_VERSION=$(echo "$IMAGE" | jq -r '.Labels["org.opencontainers.image.version"]')

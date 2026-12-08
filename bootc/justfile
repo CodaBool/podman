@@ -19,22 +19,18 @@ stop:
 # but podman run never seems to build correctly
 # so I'm using a combination of both docker / podman
 gen-iso:
-  #sed -n 's#^https://[^:]*:\([^@]*\)@github\.com#\1#p' ~/.git-credentials | sudo docker login ghcr.io -u codabool --password-stdin
-  #sudo docker build --no-cache -t fedora-bootc .
-  #sudo docker tag fedora-bootc ghcr.io/codabool/fedora-bootc:latest
-  #sudo docker push ghcr.io/codabool/fedora-bootc:latest
-  sudo docker pull ghcr.io/codabool/fedora-bootc:latest
-  #sudo podman pull ghcr.io/codabool/fedora-bootc:latest
+  sudo podman pull ghcr.io/codabool/fedora-bootc:latest
   sudo rm -rf output
-  sudo docker run \
-  --rm \
-  -it \
-  --privileged \
-  --security-opt label=type:unconfined_t \
-  -v ./output:/output \
-  -v /var/lib/containers/storage:/var/lib/containers/storage \
-  -v ./config.toml:/config.toml \
-  quay.io/centos-bootc/bootc-image-builder \
-  --rootfs btrfs \
-  --type anaconda-iso \
-  ghcr.io/codabool/fedora-bootc:latest
+  mkdir -p output
+  sudo podman run \
+    --rm \
+    -it \
+    --privileged \
+    --security-opt label=type:unconfined_t \
+    -v ./output:/output \
+    -v /var/lib/containers/storage:/var/lib/containers/storage \
+    -v ./config.toml:/config.toml \
+    quay.io/centos-bootc/bootc-image-builder \
+    --rootfs btrfs \
+    --type anaconda-iso \
+    ghcr.io/codabool/fedora-bootc:latest

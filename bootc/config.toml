@@ -1,7 +1,7 @@
 # https://pykickstart.readthedocs.io/en/latest/kickstart-docs.html
 
 [customizations.installer.kickstart]
-contents = """
+contents = '''
 text --non-interactive
 lang en_US.UTF-8
 keyboard us
@@ -25,9 +25,10 @@ zerombr
 clearpart --all --initlabel
 autopart --noswap
 
-# set a static IP
-# use the mac address from `ip a`
-network --bootproto=static --device=2c:f0:5d:92:b3:51 --ip=192.168.0.25 --gateway=192.168.0.1 --nameserver=192.168.0.1 --netmask=255.255.255.0 --activate --onboot=yes
+# static
+# network --bootproto=static --device=2c:f0:5d:92:b3:51 --ip=192.168.0.25 --gateway=192.168.0.1 --nameserver=192.168.0.1 --netmask=255.255.255.0 --activate --onboot=yes
+# dynamic
+network --bootproto=dhcp --device=link --activate --onboot=on --hostname=mom
 
 # perform actions as chroot
 # package installation should be done in the Dockerfile
@@ -40,16 +41,47 @@ sed -i -E 's|^([^#].*\s+/\s+.*)$|# \1|' /etc/fstab
 echo "UUID=9ad9e322-be33-4f0c-8c7b-eb5a5fb6bb3b /mnt ext4 defaults 0 0" >> /etc/fstab
 
 # bashrc
-cat <<'EOF' >> ~/.bashrc
+cat <<'EOF' >> /home/codabool/.bashrc
 alias large="find . -type f -size +50M -exec du -h {} \; | sort -n"
 alias size="du -sh -- *"
 alias c="cd /home/codabool/.config/containers/systemd/ && ls -lah"
 alias v="cd /mnt/volumes/ && ls -lah"
+alias vip="cd /etc/containers/systemd/"
 alias reload="systemctl --user daemon-reload"
 alias r="systemctl --user daemon-reload && systemctl --user restart \$@"
 alias s="systemctl --user daemon-reload && systemctl --user stop \$@"
+alias vip-r="systemctl daemon-reload && systemctl restart"
+alias vip-s="systemctl daemon-reload && systemctl stop \$@"
+alias vip-up="systemctl daemon-reload && systemctl start \$@"
+alias up="systemctl --user daemon-reload && systemctl --user start \$@"
+alias debug="systemd-analyze --user --generators=true verify \$@"
 alias f="podman logs -f \$@"
 alias e="podman logs \$@"
+alias log="journalctl --user -e -u \$@"
+alias logs="journalctl --user -e -u \$@"
+
+podunzip() {
+local zip_file="$1"
+local out_dir="$2"
+if [ -z "$zip_file" ] || [ -z "$out_dir" ]; then
+  echo "Usage: podunzip ./file.zip out-folder"
+  return 1
+fi
+if [ ! -f "$zip_file" ]; then
+  echo "Zip file not found: $zip_file"
+  return 1
+fi
+mkdir -p "$out_dir"
+
+podman run --rm \
+  -v "$PWD:/work:rw" \
+  -w /work \
+  --security-opt label=disable \
+  docker.io/library/debian:trixie-slim \
+  sh -c 'apt-get update >/dev/null && apt-get install -y unzip >/dev/null && unzip -o "$1" -d "$2"' \
+  sh "$zip_file" "$out_dir"
+}
+
 EOF
 
 
@@ -83,10 +115,11 @@ ln -sf /usr/lib/systemd/user/podman-auto-update.timer /home/codabool/.config/sys
 # `hostnamectl set-hostname` does not work for me
 echo "mom" > /etc/hostname
 chown -R 1000:1000 /home/codabool/.config
+chown codabool:codabool /home/codabool/.bashrc
 
 %end
 reboot
-"""
+'''
 
 
 # Dev notes

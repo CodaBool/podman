@@ -119,15 +119,15 @@ p() {
 
 ```diff
 # ./Dockerfile
--FROM quay.io/fedora/fedora-bootc:44
-+FROM quay.io/fedora/fedora-bootc:45
+-FROM quay.io/fedora/fedora-bootc:45
++FROM quay.io/fedora/fedora-bootc:46
 ```
 
 
 ```diff
 # ../.github/workflows/build.yml
--REMOTE_IMAGE=$(docker buildx imagetools inspect quay.io/fedora/fedora-bootc:44 --format "{{json .Image}}")
-+REMOTE_IMAGE=$(docker buildx imagetools inspect quay.io/fedora/fedora-bootc:45 --format "{{json .Image}}")
+-REMOTE_IMAGE=$(docker buildx imagetools inspect quay.io/fedora/fedora-bootc:45 --format "{{json .Image}}")
++REMOTE_IMAGE=$(docker buildx imagetools inspect quay.io/fedora/fedora-bootc:46 --format "{{json .Image}}")
 ```
 
 ```sh
