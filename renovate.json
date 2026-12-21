@@ -11,7 +11,7 @@
       "description": "npm packages pinned in a Dockerfile RUN npm install -g, one name@version per line",
       "customType": "regex",
       "managerFilePatterns": ["/(^|/)Dockerfile$/"],
-      "matchStrings": ["\\n\\s+(?<depName>@?[\\w.-]+(?:/[\\w.-]+)?)@(?<currentValue>\\d[\\w.-]*)(?: \\\\)?(?=\\n|$)"],
+      "matchStrings": ["\\n\\s+(?<depName>@?[\\w.-]+(?:/[\\w.-]+)?)@(?<currentValue>\\d[\\w.-]*)(?: \\\\)?"],
       "datasourceTemplate": "npm"
     }
   ],
