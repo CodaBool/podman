@@ -13,9 +13,11 @@ cd /tmp
 curl -fsSLO "${PODMAN_URL}/podman-remote-static-linux_amd64.tar.gz"
 curl -fsSL "${PODMAN_URL}/shasums" | grep ' podman-remote-static-linux_amd64.tar.gz$' | sha256sum -c -
 tar -xzf podman-remote-static-linux_amd64.tar.gz --strip-components=1
-sudo install -m 755 podman-remote-static-linux_amd64 /usr/local/bin/podman
+mkdir -p "$HOME/bin"
+install -m 755 podman-remote-static-linux_amd64 "$HOME/bin/podman"
 rm -f podman-remote-static-linux_amd64*
 cd - >/dev/null
+export PATH="$HOME/bin:$PATH"
 podman version --format 'podman client {{.Client.Version}}, server {{.Server.Version}}'
 
 # registration tokens live 1h, so mint a new one on every start
