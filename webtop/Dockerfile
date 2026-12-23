@@ -48,7 +48,7 @@ RUN useradd -m builder \
 # chrome-devtools-mcp bundles puppeteer-core and attaches to the system Chromium (ralph/browser.sh), so no browser download
 RUN npm install -g --allow-scripts=@anthropic-ai/claude-code \
     @anthropic-ai/claude-code@2.1.348 \
-    @openai/codex@0.167.0 \
+    @openai/codex@0.178.0 \
     @coding-solo/godot-mcp@0.1.1 \
     chrome-devtools-mcp@1.12.0 \
     && npm cache clean --force
