@@ -50,7 +50,7 @@ RUN npm install -g --allow-scripts=@anthropic-ai/claude-code \
     @anthropic-ai/claude-code@2.1.348 \
     @openai/codex@0.178.0 \
     @coding-solo/godot-mcp@0.1.1 \
-    chrome-devtools-mcp@1.12.0 \
+    chrome-devtools-mcp@1.16.0 \
     && npm cache clean --force
 
 # System-wide Bash defaults (Arch Linux)
