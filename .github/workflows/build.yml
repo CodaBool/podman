@@ -8,6 +8,9 @@ jobs:
     runs-on: self-hosted
     env:
       SKOPEO: podman run --rm --pull=newer quay.io/skopeo/stable
+      # Installers in the Dockerfiles fetch the latest version, but a cached layer never re-runs them.
+      # The weekly run skips the cache so versions bump even when the base image is unchanged.
+      NO_CACHE: ${{ github.event_name == 'schedule' && '--no-cache' || '' }}
     permissions:
       contents: write # required for github release
       packages: write
@@ -92,11 +95,11 @@ jobs:
           | curl -fsS "${AUTH[@]}" -X POST "$API" --data @- | jq -r '.html_url'
       - name: Build and push the webtop image
         run: |
-          podman build --pull=newer -t ghcr.io/codabool/webtop:latest ./webtop
+          podman build --pull=newer $NO_CACHE -t ghcr.io/codabool/webtop:latest ./webtop
           podman push ghcr.io/codabool/webtop:latest
       - name: Build and push the brave image
         run: |
-          podman build --pull=newer -t ghcr.io/codabool/brave:latest ./brave
+          podman build --pull=newer $NO_CACHE -t ghcr.io/codabool/brave:latest ./brave
           podman push ghcr.io/codabool/brave:latest
 
 

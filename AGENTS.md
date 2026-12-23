@@ -6,6 +6,8 @@ Podman quadlets for one self-hosted server, plus the custom images some of them 
 
 - The server keeps a checkout of this repo at `~/.config/containers/systemd/`. Every `*.container` / `*.network` file there, in any subdirectory, becomes a user systemd service. The server is a different machine; this checkout is only for editing.
 - **Pushing to `main` deploys.** CI (`.github/workflows/build.yml`) rebuilds and pushes `ghcr.io/codabool/webtop` and `ghcr.io/codabool/brave` `:latest` on every push. The server pulls new images with `podman auto-update` every day (`AutoUpdate=registry`). Commit or push only when asked.
+- The weekly scheduled build uses `--no-cache`, which is what bumps unpinned tools such as Hermes. Push builds reuse cached layers.
+- The webtop and brave builds share one job on purpose: if webtop fails, brave is skipped. Loud failures are preferred, so don't split them or add `continue-on-error`.
 - `vault/` holds retired quadlets. Their files have no extension, so quadlet ignores them. To bring a service back, move it out and add `.container`. To retire one, move it into `vault/` and drop the extension.
 - Secrets live on the server in `/mnt/volumes/.<name>.env`, read through `EnvironmentFile=`. The repo never holds them. List the variable names in a comment when you add one, as `tunnel.container` does. Persistent data lives in `/mnt/volumes/<name>`.
 
