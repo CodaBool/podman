@@ -6,7 +6,7 @@ User=1000:1000
 UserNS=keep-id
 
 # https://github.com/syncthing/syncthing/releases
-Image=docker.io/syncthing/syncthing:2.1.7
+Image=docker.io/syncthing/syncthing:2.2.0
 
 # web ui, loopback only
 PublishPort=127.0.0.1:8384:8384
