@@ -56,7 +56,7 @@ jobs:
       - name: Build and push the bootc image
         if: steps.check.outputs.exit != 'true'
         run: |
-          podman build -t ghcr.io/codabool/fedora-bootc:latest ./bootc
+          podman build --pull=newer -t ghcr.io/codabool/fedora-bootc:latest ./bootc
           podman push ghcr.io/codabool/fedora-bootc:latest
           SHA=$($SKOPEO inspect --format '{{.Digest}}' docker://ghcr.io/codabool/fedora-bootc:latest)
           echo "SHA=$SHA" >> $GITHUB_ENV
@@ -92,11 +92,11 @@ jobs:
           | curl -fsS "${AUTH[@]}" -X POST "$API" --data @- | jq -r '.html_url'
       - name: Build and push the webtop image
         run: |
-          podman build -t ghcr.io/codabool/webtop:latest ./webtop
+          podman build --pull=newer -t ghcr.io/codabool/webtop:latest ./webtop
           podman push ghcr.io/codabool/webtop:latest
       - name: Build and push the brave image
         run: |
-          podman build -t ghcr.io/codabool/brave:latest ./brave
+          podman build --pull=newer -t ghcr.io/codabool/brave:latest ./brave
           podman push ghcr.io/codabool/brave:latest
 
 
