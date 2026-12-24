@@ -47,7 +47,7 @@ RUN useradd -m builder \
 # MCP servers are installed rather than npx'd: an npx download on first use outlasts Claude's MCP connect timeout
 # chrome-devtools-mcp bundles puppeteer-core and attaches to the system Chromium (ralph/browser.sh), so no browser download
 RUN npm install -g --allow-scripts=@anthropic-ai/claude-code \
-    @anthropic-ai/claude-code@2.1.348 \
+    @anthropic-ai/claude-code@2.1.351 \
     @openai/codex@0.178.0 \
     @coding-solo/godot-mcp@0.1.1 \
     chrome-devtools-mcp@1.16.0 \
