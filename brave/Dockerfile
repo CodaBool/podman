@@ -69,13 +69,27 @@ RUN mkdir -p /opt/zed && \
     ln -sf /opt/zed/app/bin/zed /usr/local/bin/zed
 
 # Hermes Runtime Setup
+# `screen install` runs dnf for the packages this hermes version's Agent Screen needs (Xvnc and a few Xfce parts).
 ENV HERMES_RUNTIME_DIR=/opt/hermes/tools
 RUN curl -fsSL https://hermes-agent.nousresearch.com/install.sh \
     | HERMES_HOME=/opt/hermes bash -s -- --non-interactive --dir /opt/hermes/hermes-agent \
     && ln -sf /opt/hermes/hermes-agent/.hermes/bin/hermes /usr/local/bin/hermes \
     && HERMES_HOME=/opt/hermes hermes webapp --build-only \
+    && HERMES_HOME=/opt/hermes hermes computer-use screen install -y \
+    && dnf clean all \
     && rm -rf /opt/hermes/hermes-agent/.build/webapp-workspace \
     && chown -R 1000:1000 /opt/hermes
+
+# GTK decodes every icon in a bwrap sandbox. SELinux blocks bwrap in a container, which crashes the Agent Screen's panel.
+# Webtop's proot stands in for bwrap, without isolating anything, so only hermes and what it starts get it.
+RUN mkdir /opt/hermes/shims \
+    && ln -s /proot-apps/proot /opt/hermes/shims/bwrap \
+    && unlink /usr/local/bin/hermes \
+    && printf '#!/bin/sh\nPATH=/opt/hermes/shims:$PATH exec /opt/hermes/hermes-agent/.hermes/bin/hermes "$@"\n' > /usr/local/bin/hermes \
+    && chmod +x /usr/local/bin/hermes
+
+# Thunar comes in with the Xfce parts and takes "show in folder" from KDE's Dolphin
+RUN rm /usr/share/dbus-1/services/org.xfce.Thunar.FileManager1.service
 
 # Hermes gateway as an s6 service; it also serves the Webapp (init.sh)
 ENV HERMES_HOME=/config/.hermes

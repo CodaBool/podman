@@ -1,5 +1,6 @@
 # remove brave's and the agents' Chromium's safety locks: a new container's hostname makes them look held by another computer
 rm -f /config/.config/BraveSoftware/Brave-Browser/Singleton* /config/.config/chromium/Singleton*
+rm -f /config/.hermes/{,profiles/*/}bot-desktop/browser-profile/Singleton*
 
 # AI CLIs signed in with subscriptions from the env file. Runs as root on every start; /config persists.
 # Claude Code reads CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`) itself; just skip its first-run wizard.
@@ -64,3 +65,10 @@ s6-setuidgid abc hermes config set discord.gateway_restart_notification false > 
 s6-setuidgid abc hermes config set webapp.enabled true > /dev/null
 s6-setuidgid abc hermes config set webapp.host 0.0.0.0 > /dev/null
 s6-setuidgid abc hermes config set webapp.port 9119 > /dev/null
+# Agent Screen: the gateway starts a private Xvnc desktop on the agent's first computer_use or browser call and
+# stops it after 30 idle minutes. Its state and browser logins are in <profile>/bot-desktop. Each profile has its own config.
+for dir in /config/.hermes /config/.hermes/profiles/*/; do
+  [ -f "$dir/config.yaml" ] || continue
+  HERMES_HOME="${dir%/}" s6-setuidgid abc hermes config set bot_desktop.auto_start true > /dev/null
+  HERMES_HOME="${dir%/}" s6-setuidgid abc hermes config set browser.headed true > /dev/null
+done

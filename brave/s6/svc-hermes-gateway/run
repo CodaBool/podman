@@ -5,5 +5,7 @@
 # with-contenv sets HOME=/root, and hermes keeps gateway-locks under ~/.local/state: use abc's persistent /config.
 exec 2>&1
 export HOME=/config
+# Webtop sets DISPLAY for every service, and hermes only auto-starts its own Agent Screen when no display is set.
+unset DISPLAY WAYLAND_DISPLAY
 cd "$HERMES_HOME"
 exec s6-setuidgid abc hermes gateway run --no-supervise
