@@ -73,10 +73,11 @@ ENV HERMES_RUNTIME_DIR=/opt/hermes/tools
 RUN curl -fsSL https://hermes-agent.nousresearch.com/install.sh \
     | HERMES_HOME=/opt/hermes bash -s -- --non-interactive --dir /opt/hermes/hermes-agent \
     && ln -sf /opt/hermes/hermes-agent/.hermes/bin/hermes /usr/local/bin/hermes \
+    && HERMES_HOME=/opt/hermes hermes webapp --build-only \
+    && rm -rf /opt/hermes/hermes-agent/.build/webapp-workspace \
     && chown -R 1000:1000 /opt/hermes
 
-# Hermes gateway and dashboard as s6 services
+# Hermes gateway as an s6 service; it also serves the Webapp (init.sh)
 ENV HERMES_HOME=/config/.hermes
 COPY s6/ /etc/s6-overlay/s6-rc.d/
-RUN touch /etc/s6-overlay/s6-rc.d/user/contents.d/svc-hermes-gateway \
-          /etc/s6-overlay/s6-rc.d/user/contents.d/svc-hermes-dashboard
+RUN touch /etc/s6-overlay/s6-rc.d/user/contents.d/svc-hermes-gateway

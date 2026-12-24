@@ -18,12 +18,10 @@ Environment=POSTGRES_INITDB_ARGS=--data-checksums
 # DB_PASSWORD=
 
 EnvironmentFile=/mnt/volumes/.immich.env
-# this isn't in the docker-compose but seems to be required
-Exec=postgres -c 'shared_preload_libraries=vchord.so,vectors.so'
 
 # https://github.com/immich-app/immich/blob/main/docker/docker-compose.yml
-Image=ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
-Volume=/mnt/volumes/immich_data:/var/lib/postgresql/data:Z
+Image=ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+Volume=/mnt/volumes/immich_data:/var/lib/postgresql:Z
 Network=immich-network
 
 # auto update

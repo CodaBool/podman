@@ -53,8 +53,14 @@ seed config.yaml cli-config.yaml.example
 seed .env .env.example
 seed SOUL.md docker/SOUL.md
 chmod 600 /config/.hermes/.env 2>/dev/null
-# No "gateway restarted" ping in Discord. The CLI's path for it is the top-level discord.* key.
-s6-setuidgid abc hermes config set discord.gateway_restart_notification false > /dev/null
-# Nothing runs yet, so these are a previous container's. Then hand anything root left (the seeds) to abc.
+# Nothing runs yet, so these are a previous container's. Then hand anything root left (the seeds) to abc,
+# before the config commands below, which run as abc and read them.
 rm -f /config/.hermes/gateway.pid /config/.hermes/gateway.lock
 find /config/.hermes ! -user abc -exec chown -h abc:abc {} +
+# No "gateway restarted" ping in Discord. The CLI's path for it is the top-level discord.* key.
+s6-setuidgid abc hermes config set discord.gateway_restart_notification false > /dev/null
+# The gateway serves the Webapp (Hermes Desktop in a browser) on :9119; open http://localhost:9119 inside the desktop.
+# Off loopback it stays off without HERMES_DASHBOARD_BASIC_AUTH_USERNAME and _PASSWORD.
+s6-setuidgid abc hermes config set webapp.enabled true > /dev/null
+s6-setuidgid abc hermes config set webapp.host 0.0.0.0 > /dev/null
+s6-setuidgid abc hermes config set webapp.port 9119 > /dev/null
