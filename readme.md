@@ -78,11 +78,11 @@ You can also use `strace -p <pid> --decode-fds=all` on the process to observe ex
 > I use changedetector to find any changes to any pinned image tags
 
 ```md
-├── uptime:2.5.9 (maintained by renovate)
-├── tunnel:2026.10.7 (maintained by renovate)
+├── uptime:2.5.13 (maintained by renovate)
+├── tunnel:2026.12.2 (maintained by renovate)
 ├── tools:latest
 ├── foundry:14
-├── syncthing:2.1.7 (maintained by renovate)
+├── syncthing:2.2.0 (maintained by renovate)
 ├── r2_to_vtt:latest (custom image, pushed weekly) [https://github.com/CodaBool/r2-to-vtt]
 ├── backup:latest (custom image, pushed weekly) [https://github.com/CodaBool/container-s3-cron-backup]
 ├── rss/
@@ -102,14 +102,12 @@ You can also use `strace -p <pid> --decode-fds=all` on the process to observe ex
 │   └── pastebin:latest
 ├── brave/
 │   └── brave:latest (custom image, pushed weekly) [this repo]
-├── webtop/
-│   └── webtop:latest (custom image, pushed weekly) [this repo]
 ├── actions_runner/
 │   └── runner:latest
 ├── immich/
 │   ├── immich:release
 │   ├── immich_ml:release
-│   ├── immich_postgres:14-vectorchord0.4.3-pgvectors0.2.0 [https://github.com/immich-app/immich/blob/main/docker/docker-compose.yml]
+│   ├── immich_postgres:19-vectorchord1.5.0 [https://github.com/immich-app/immich/blob/main/docker/docker-compose.yml]
 │   └── immich_redis:9 [https://github.com/immich-app/immich/blob/main/docker/docker-compose.yml]
 └── ai/
     ├── librechat:latest
