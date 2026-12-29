@@ -93,10 +93,6 @@ jobs:
           jq -n --arg tag "$DISTRO_VERSION" --arg sha "$GITHUB_SHA" --arg body "$BODY" \
             '{tag_name: $tag, target_commitish: $sha, name: "Fedora \($tag)", body: $body, make_latest: "true"}' \
           | curl -fsS "${AUTH[@]}" -X POST "$API" --data @- | jq -r '.html_url'
-      - name: Build and push the webtop image
-        run: |
-          podman build --pull=newer $NO_CACHE -t ghcr.io/codabool/webtop:latest ./webtop
-          podman push ghcr.io/codabool/webtop:latest
       - name: Build and push the brave image
         run: |
           podman build --pull=newer $NO_CACHE -t ghcr.io/codabool/brave:latest ./brave
