@@ -9,7 +9,7 @@ UserNS=keep-id
 Image=docker.io/syncthing/syncthing:2.2.0
 
 # web ui, loopback only
-PublishPort=127.0.0.1:8384:8384
+PublishPort=8384:8384
 # tcp file transfers (port forward this on the router)
 PublishPort=22000:22000/tcp
 # quic file transfers
